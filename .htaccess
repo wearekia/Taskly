@@ -1,0 +1,11 @@
+# جلوگیری از دسترسی مستقیم به پوشه‌های حساس
+<FilesMatch "\.(env|sql|md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# صفحه پیش‌فرض
+DirectoryIndex index.php
+
+# UTF-8
+AddDefaultCharset UTF-8
