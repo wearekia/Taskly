@@ -18,14 +18,14 @@ if (session_status() === PHP_SESSION_NONE) {
 
 // === تنظیمات دیتابیس ===
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'todo_app');
+define('DB_NAME', 'todo-app');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 define('DB_CHARSET', 'utf8mb4');
 
 // === تنظیمات اپلیکیشن ===
 define('APP_NAME', 'Todo App');
-define('APP_URL', 'http://localhost/todo-app');
+define('APP_URL', 'http://localhost/php/todo-app');
 define('APP_ROOT', __DIR__);
 
 // مسیرهای پروژه

@@ -1,0 +1,44 @@
+ساختار پروژه با موفقیت ساخته شد. بک‌اند PHP هم به طور کامل آماده است. اینجا خلاصه‌ای از کارهای انجام شده:
+
+✅ کارهای انجام شده
+📁 ساختار پوشه‌ها
+public/ - صفحات قابل دسترس از مرورگر
+api/ - endpoint های JSON
+includes/ - فایل‌های مشترک (header, footer, functions)
+classes/ - کلاس‌های بک‌اند (Database, User, Auth, Todo)
+sql/ - اسکیمای دیتابیس
+assets/css, js, img - فایل‌های ظاهری
+
+
+🔧 بک‌اند PHP
+Database.php - اتصال PDO با الگوی Singleton
+User.php - ثبت‌نام و ورود کاربر (با هش bcrypt)
+Auth.php - مدیریت سشن، CSRF، Session Lifetime
+Todo.php - عملیات CRUD کامل روی تسک‌ها
+config.php - تنظیمات دیتابیس و اپ
+api/todos.php - API کامل با متدهای GET/POST/PUT/DELETE
+
+
+📄 صفحات
+index.php - صفحه اصلی (خوش‌آمدگویی)
+register.php - ثبت‌نام با اعتبارسنجی کامل
+login.php - ورود
+dashboard.php - داشبورد با آمار، فرم افزودن، لیست و فیلتر تسک‌ها
+logout.php - خروج امن
+
+
+🗄️ دیتابیس
+جدول users (با unique روی username و email)
+جدول todos (با relation به users، enum برای priority و status)
+ایندکس‌های بهینه
+
+
+🎨 ظاهر اولیه
+CSS کامل RTL فارسی (تم بنفش، فرم‌ها، کارت‌ها، badge ها، responsive)
+JavaScript برای toggle، delete با API و ناپدید شدن alert ها
+
+
+🚀 مراحل بعدی
+اکنون بک‌اند کاملاً آماده است. اگر UI صفحه اپ (login/register/dashboard) را بفرستید، می‌توانم استایل و چیدمان دقیق آن را پیاده‌سازی کنم.
+
+💡 نکته: قبل از اجرا، فایل sql/schema.sql را در MySQL ایمپورت کنید و اطلاعات دیتابیس را در config.php تنظیم کنید
