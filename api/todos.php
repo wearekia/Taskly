@@ -17,6 +17,15 @@ $todoModel  = new Todo();
 $userId     = $auth->getUserId();
 $method     = $_SERVER['REQUEST_METHOD'];
 $action     = $_GET['action'] ?? '';
+
+// Honor X-HTTP-Method-Override header or _method in body for clients that cannot send PUT/DELETE
+$overrideHeader = $_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE'] ?? '';
+$overrideBody   = is_array($input) ? ($input['_method'] ?? '') : '';
+if ($method === 'POST' && in_array(strtoupper($overrideHeader), ['PUT', 'DELETE'], true)) {
+    $method = strtoupper($overrideHeader);
+} elseif ($method === 'POST' && in_array(strtoupper($overrideBody), ['PUT', 'DELETE'], true)) {
+    $method = strtoupper($overrideBody);
+}
 $id         = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 $input      = getJsonInput();
 
