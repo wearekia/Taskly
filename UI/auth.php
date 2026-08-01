@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body>
   <main class="auth-page">
     <div class="auth-wrapper fade-up">
@@ -14,9 +16,9 @@
       <!-- Left: Illustration -->
       <section class="auth-illustration" aria-hidden="true">
         <a href="auth.html" class="logo">
-            <img src="assets/images/logo.svg" alt="Taskly">
-            <span>Taskly</span>
-          </a>
+          <img src="UI/assets/images/logo.svg" alt="Taskly">
+          <span>Taskly</span>
+        </a>
 
         <div class="illustration-content">
           <img src="assets/images/auth-illustration.svg" alt="">
@@ -79,11 +81,11 @@
 
             <div class="social-row">
               <button type="button" class="btn-social">
-                <img src="assets/images/google.svg" alt="Google">
+                <img src="UI/assets/images/google.svg" alt="Google">
                 <span>Google</span>
               </button>
               <button type="button" class="btn-social">
-                <img src="assets/images/github.svg" alt="GitHub">
+                <img src="UI/assets/images/github.svg" alt="GitHub">
                 <span>GitHub</span>
               </button>
             </div>
@@ -148,11 +150,11 @@
 
             <div class="social-row">
               <button type="button" class="btn-social">
-                <img src="assets/images/google.svg" alt="Google">
+                <img src="UI/assets/images/google.svg" alt="Google">
                 <span>Google</span>
               </button>
               <button type="button" class="btn-social">
-                <img src="assets/images/github.svg" alt="GitHub">
+                <img src="UI/assets/images/github.svg" alt="GitHub">
                 <span>GitHub</span>
               </button>
             </div>
@@ -170,110 +172,8 @@
 
   <script src="assets/js/app.js"></script>
   <script src="assets/js/api.js"></script>
-  <script>
-    // Switch tabs from inline links
-    document.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-switch]');
-      if (!t) return;
-      e.preventDefault();
-      const tab = document.querySelector(`.auth-tab[data-tab="${t.dataset.switch}"]`);
-      tab?.click();
-    });
 
-    /* ---------- API Integration ---------- */
-    (function () {
-      const signinForm = document.querySelector('.auth-form[data-form="signin"]');
-      const signupForm = document.querySelector('.auth-form[data-form="signup"]');
-
-      function setLoading(form, loading) {
-        const btn = form.querySelector('button[type="submit"]');
-        if (!btn) return;
-        if (loading) {
-          btn.dataset.original = btn.innerHTML;
-          btn.disabled = true;
-          btn.innerHTML = '<span>Please wait...</span>';
-        } else {
-          btn.disabled = false;
-          if (btn.dataset.original) btn.innerHTML = btn.dataset.original;
-        }
-      }
-
-      function showError(form, msg) {
-        let box = form.querySelector('.form-error');
-        if (!box) {
-          box = document.createElement('div');
-          box.className = 'alert alert-error form-error';
-          box.style.cssText = 'background:rgba(239,68,68,.1);color:#ef4444;padding:10px 14px;border-radius:10px;margin:8px 0 16px;font-size:14px;';
-          form.insertBefore(box, form.firstChild.nextSibling);
-        }
-        box.textContent = msg;
-      }
-
-      function clearError(form) {
-        const box = form.querySelector('.form-error');
-        if (box) box.remove();
-      }
-
-      if (signinForm) {
-        signinForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          clearError(signinForm);
-          const email = signinForm.querySelector('#signin-email').value.trim();
-          const password = signinForm.querySelector('#signin-password').value;
-          if (!email || !password) {
-            showError(signinForm, 'Please enter email and password.');
-            return;
-          }
-          setLoading(signinForm, true);
-          const res = await window.Api.login(email, password);
-          setLoading(signinForm, false);
-          if (res.success) {
-            window.Api.toast('Welcome back!', 'success');
-            setTimeout(() => { window.location.href = '../public/dashboard.php'; }, 600);
-          } else {
-            showError(signinForm, res.message || 'Login failed');
-          }
-        });
-      }
-
-      if (signupForm) {
-        signupForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          clearError(signupForm);
-          const name = signupForm.querySelector('#signup-name').value.trim();
-          const email = signupForm.querySelector('#signup-email').value.trim();
-          const password = signupForm.querySelector('#signup-password').value;
-          const confirm = signupForm.querySelector('#signup-confirm').value;
-          const terms = signupForm.querySelector('input[name="terms"]').checked;
-          if (!name || !email || !password) {
-            showError(signupForm, 'All fields are required.');
-            return;
-          }
-          if (password !== confirm) {
-            showError(signupForm, 'Passwords do not match.');
-            return;
-          }
-          if (!terms) {
-            showError(signupForm, 'Please agree to the terms.');
-            return;
-          }
-          setLoading(signupForm, true);
-          const res = await window.Api.register(name, email, password, confirm);
-          setLoading(signupForm, false);
-          if (res.success) {
-            window.Api.toast('Account created! Redirecting...', 'success');
-            setTimeout(() => { window.location.href = '../public/dashboard.php'; }, 600);
-          } else {
-            showError(signupForm, res.message || 'Registration failed');
-          }
-        });
-      }
-
-      // If already logged in, redirect to dashboard
-      window.Api.me().then((r) => {
-        if (r && r.success) { window.location.replace('../public/dashboard.php'); }
-      });
-    })();
-  </script>
+   
 </body>
+
 </html>
