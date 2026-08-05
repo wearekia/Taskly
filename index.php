@@ -1,3 +1,9 @@
 <?php
+require_once __DIR__ . '/config.php';
 
-include "UI/auth.php";
+if (isset($_SESSION['user_id'])) {
+    header('Location: UI/dashboard.php');
+} else {
+    header('Location: UI/auth.php');
+}
+exit;

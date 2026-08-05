@@ -87,7 +87,7 @@ VALUES (
     1,
     'alex_morgan',
     'alex@example.com',
-    '$2y$10$e.wA4e7G9A7bUqP7/oQn/eGg8zR3Gg3Z8v6Y4z5w6e7r8t9y0u1v2', -- bcrypt for 'password123'
+    '$2y$10$XaSb3ceC7ltVggAOugvpNusFUiE1I/pbOVuUZfRpAsYGJgyxKkzAW', -- bcrypt for 'password123'
     'Alex Morgan',
     'assets/images/avatar.svg',
     'light'

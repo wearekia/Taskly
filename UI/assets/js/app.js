@@ -84,13 +84,21 @@
     const forms = document.querySelectorAll(".auth-form");
     if (!tabs.length) return;
 
+    function switchTab(target) {
+      tabs.forEach((t) => t.classList.toggle("active", t.dataset.tab === target));
+      forms.forEach((f) =>
+        f.classList.toggle("active", f.dataset.form === target),
+      );
+    }
+
     tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const target = tab.dataset.tab;
-        tabs.forEach((t) => t.classList.toggle("active", t === tab));
-        forms.forEach((f) =>
-          f.classList.toggle("active", f.dataset.form === target),
-        );
+      tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-switch]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchTab(btn.dataset.switch);
       });
     });
   }
@@ -192,6 +200,104 @@
     });
   }
 
+  /* ---------- Auth Forms Handling ---------- */
+  function initAuthForms() {
+    const signinForm = document.querySelector('form[data-form="signin"]');
+    const signupForm = document.querySelector('form[data-form="signup"]');
+
+    if (signinForm) {
+      signinForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = signinForm.querySelector('[name="email"]')?.value.trim();
+        const password = signinForm.querySelector('[name="password"]')?.value;
+
+        if (!email || !password) {
+          if (window.Api) window.Api.toast("Please fill in email and password.", "error");
+          else alert("Please fill in email and password.");
+          return;
+        }
+
+        const submitBtn = signinForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+
+        if (window.Api) {
+          const res = await window.Api.login(email, password);
+          if (res && res.success) {
+            window.Api.toast("Login successful! Redirecting...", "success");
+            setTimeout(() => {
+              window.location.href = res.redirect || "dashboard.php";
+            }, 600);
+          } else {
+            window.Api.toast((res && res.message) || "Login failed.", "error");
+            if (submitBtn) submitBtn.disabled = false;
+          }
+        }
+      });
+    }
+
+    if (signupForm) {
+      signupForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = signupForm.querySelector('[name="name"]')?.value.trim();
+        const email = signupForm.querySelector('[name="email"]')?.value.trim();
+        const password = signupForm.querySelector('[name="password"]')?.value;
+        const password_confirm = signupForm.querySelector('[name="password_confirm"]')?.value;
+        const terms = signupForm.querySelector('[name="terms"]')?.checked;
+
+        if (!email || !password) {
+          if (window.Api) window.Api.toast("Please fill in all required fields.", "error");
+          return;
+        }
+
+        if (password !== password_confirm) {
+          if (window.Api) window.Api.toast("Passwords do not match.", "warning");
+          return;
+        }
+
+        if (!terms) {
+          if (window.Api) window.Api.toast("Please accept the Terms & Privacy.", "warning");
+          return;
+        }
+
+        const submitBtn = signupForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+
+        if (window.Api) {
+          const res = await window.Api.register(name, email, password, password_confirm);
+          if (res && res.success) {
+            window.Api.toast("Account created successfully! Redirecting...", "success");
+            setTimeout(() => {
+              window.location.href = res.redirect || "dashboard.php";
+            }, 600);
+          } else {
+            window.Api.toast((res && res.message) || "Registration failed.", "error");
+            if (submitBtn) submitBtn.disabled = false;
+          }
+        }
+      });
+    }
+  }
+
+  /* ---------- Logout Handling ---------- */
+  function initLogout() {
+    const logoutBtn = document.getElementById("logout-btn");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", async (e) => {
+        e.preventDefault();
+        if (window.Api) {
+          const res = await window.Api.logout();
+          if (res && res.success) {
+            window.location.href = res.redirect || "auth.php";
+          } else {
+            window.location.href = "auth.php";
+          }
+        } else {
+          window.location.href = "auth.php";
+        }
+      });
+    }
+  }
+
   /* ---------- Nav Item Active ---------- */
   function initNavItems() {
     const items = document.querySelectorAll(".nav-item[data-nav]");
@@ -215,6 +321,8 @@
     initPasswordToggle();
     initBottomNav();
     initNavItems();
+    initAuthForms();
+    initLogout();
     updateStats();
 
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {

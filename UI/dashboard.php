@@ -1,3 +1,20 @@
+<?php
+require_once __DIR__ . '/../config.php';
+if (!isset($_SESSION['user_id'])) {
+    header('Location: auth.php');
+    exit;
+}
+$user = $_SESSION['user'] ?? null;
+if (!$user) {
+    require_once __DIR__ . '/../classes/Database.php';
+    $db = Database::getConnection();
+    $stmt = $db->prepare("SELECT id, username, email, full_name, avatar, theme FROM users WHERE id = :id");
+    $stmt->execute(['id' => $_SESSION['user_id']]);
+    $user = $stmt->fetch();
+    $_SESSION['user'] = $user;
+}
+$displayName = !empty($user['full_name']) ? $user['full_name'] : ($user['username'] ?? 'User');
+?>
 <!doctype html>
 <html lang="en" data-theme="light">
   <head>
@@ -14,7 +31,7 @@
 
       <!-- Sidebar -->
       <aside class="sidebar">
-        <a href="dashboard.html" class="logo">
+        <a href="dashboard.php" class="logo">
           <img src="assets/images/logo.svg" alt="Taskly" />
           <span>Taskly</span>
         </a>
@@ -81,7 +98,7 @@
             <span data-icon="settings"></span>
             <span>Settings</span>
           </a>
-          <a href="auth.html" class="nav-item">
+          <a href="#" id="logout-btn" class="nav-item">
             <span data-icon="logout"></span>
             <span>Logout</span>
           </a>
@@ -117,7 +134,7 @@
             ></button>
             <button class="profile-chip">
               <img src="assets/images/avatar.svg" alt="User" />
-              <span class="name">Alex Morgan</span>
+              <span class="name"><?php echo htmlspecialchars($displayName); ?></span>
               <span data-icon="chevron"></span>
             </button>
           </div>
@@ -126,7 +143,7 @@
         <!-- Page Title -->
         <div class="page-title fade-up">
           <h1>Dashboard</h1>
-          <p>Good morning, Alex 👋 — let's make today productive.</p>
+          <p>Good morning, <?php echo htmlspecialchars($displayName); ?> 👋 — let's make today productive.</p>
         </div>
 
         <!-- Stats -->
@@ -418,5 +435,6 @@
     </nav>
 
     <script src="assets/js/app.js"></script>
+    <script src="assets/js/api.js"></script>
   </body>
 </html>

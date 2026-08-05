@@ -1,3 +1,10 @@
+<?php
+require_once __DIR__ . '/../config.php';
+if (isset($_SESSION['user_id'])) {
+    header('Location: dashboard.php');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 
@@ -15,8 +22,8 @@
 
       <!-- Left: Illustration -->
       <section class="auth-illustration" aria-hidden="true">
-        <a href="auth.html" class="logo">
-          <img src="UI/assets/images/logo.svg" alt="Taskly">
+        <a href="auth.php" class="logo">
+          <img src="assets/images/logo.svg" alt="Taskly">
           <span>Taskly</span>
         </a>
 
@@ -81,11 +88,11 @@
 
             <div class="social-row">
               <button type="button" class="btn-social">
-                <img src="UI/assets/images/google.svg" alt="Google">
+                <img src="assets/images/google.svg" alt="Google">
                 <span>Google</span>
               </button>
               <button type="button" class="btn-social">
-                <img src="UI/assets/images/github.svg" alt="GitHub">
+                <img src="assets/images/github.svg" alt="GitHub">
                 <span>GitHub</span>
               </button>
             </div>
@@ -173,7 +180,7 @@
   <script src="assets/js/app.js"></script>
   <script src="assets/js/api.js"></script>
 
-   
+
 </body>
 
 </html>
